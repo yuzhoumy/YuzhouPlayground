@@ -144,7 +144,7 @@
         }
     })();
     </script>
-    <link rel="icon" href="/./images/avatar.png">
+    <link rel="icon" href="/images/avatar.png">
     <link rel="stylesheet" href="/css/antd.min.css">
     
     <link rel="stylesheet" href="/css/full-theme.css">
@@ -337,29 +337,7 @@
         
         
         <span>
-            <a href="/tags/Blog/" style=background:#ff7d73>
-                <span class="icon">
-                    <a-icon type="tag" theme="filled" />
-                </span>
-                Blog
-            </a>
-        </span>
-        
-        
-        
-        <span>
-            <a href="/tags/Language/" style=background:#00bcd4>
-                <span class="icon">
-                    <a-icon type="tag" theme="filled" />
-                </span>
-                Language
-            </a>
-        </span>
-        
-        
-        
-        <span>
-            <a href="/tags/Childhood/" style=background:#03a9f4>
+            <a href="/tags/Childhood/" style=background:#00bcd4>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -370,7 +348,7 @@
         
         
         <span>
-            <a href="/tags/Happiness/" style=background:#ff7d73>
+            <a href="/tags/Happiness/" style=background:#00a596>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -392,6 +370,28 @@
         
         
         <span>
+            <a href="/tags/Blog/" style=background:#00bcd4>
+                <span class="icon">
+                    <a-icon type="tag" theme="filled" />
+                </span>
+                Blog
+            </a>
+        </span>
+        
+        
+        
+        <span>
+            <a href="/tags/Language/" style=background:#ff7d73>
+                <span class="icon">
+                    <a-icon type="tag" theme="filled" />
+                </span>
+                Language
+            </a>
+        </span>
+        
+        
+        
+        <span>
             <a href="/tags/Study-Stuff/" style=background:#ff7d73>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
@@ -403,7 +403,7 @@
         
         
         <span>
-            <a href="/tags/Music/" style=background:#ffa2c4>
+            <a href="/tags/Music/" style=background:#00a596>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -425,7 +425,7 @@
         
         
         <span>
-            <a href="/tags/Self/" style=background:#00a596>
+            <a href="/tags/Self/" style=background:#ff7d73>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -436,7 +436,7 @@
         
         
         <span>
-            <a href="/tags/Productivity/" style=background:#00bcd4>
+            <a href="/tags/Productivity/" style=background:#03a9f4>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -447,7 +447,7 @@
         
         
         <span>
-            <a href="/tags/Indonesian/" style=background:#ff7d73>
+            <a href="/tags/Indonesian/" style=background:#00bcd4>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -514,7 +514,7 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Self" style=color:#00a596>
+                                <a href="/tags/Self" style=color:#00bcd4>
                                     Self
                                 </a>
                             </span>
@@ -564,21 +564,21 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Procrastination" style=color:#03a9f4>
+                                <a href="/tags/Procrastination" style=color:#00bcd4>
                                     Procrastination
                                 </a>
                             </span>
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Self" style=color:#03a9f4>
+                                <a href="/tags/Self" style=color:#ff7d73>
                                     Self
                                 </a>
                             </span>
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Productivity" style=color:#ff7d73>
+                                <a href="/tags/Productivity" style=color:#00bcd4>
                                     Productivity
                                 </a>
                             </span>
@@ -698,18 +698,19 @@
         return true;
     }
 
-    function setUrlLang(lang) {
-        var url = new URL(window.location.href);
-        url.searchParams.set('lang', lang);
-        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
-    }
-
     function setPaginationLang(lang) {
         document.querySelectorAll('.page-current a').forEach(function (link) {
             var url = new URL(link.getAttribute('href'), window.location.origin);
-            url.searchParams.set('lang', lang);
+            url.searchParams.delete('lang');
             link.setAttribute('href', url.pathname + url.search + url.hash);
         });
+    }
+
+    function removeUrlLang() {
+        var url = new URL(window.location.href);
+        if (!url.searchParams.has('lang')) return;
+        url.searchParams.delete('lang');
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
     }
 
     function hasLang(node, lang) {
@@ -810,7 +811,7 @@
         lang = normalizeLang(lang);
         localStorage.setItem('user-lang', lang);
         if (redirectToLangRoute(lang)) return;
-        setUrlLang(lang);
+        removeUrlLang();
         applyLanguage(lang);
     }
 

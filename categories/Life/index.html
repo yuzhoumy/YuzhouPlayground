@@ -144,7 +144,7 @@
         }
     })();
     </script>
-    <link rel="icon" href="/./images/avatar.png">
+    <link rel="icon" href="/images/avatar.png">
     <link rel="stylesheet" href="/css/antd.min.css">
     
     <link rel="stylesheet" href="/css/full-theme.css">
@@ -337,16 +337,6 @@
         
         
         <span>
-            <a href="/categories/Update/" style=background:#03a9f4>
-                <span class="icon">
-                    <a-icon type="book" theme="filled" /></span>
-                Update
-            </a>
-        </span>
-        
-        
-        
-        <span>
             <a href="/categories/Life/" style='background:linear-gradient(120deg, #9abbf7 0%, #ffbbf4 100%)'>
                 <span class="icon">
                     <a-icon type="book" theme="filled" /></span>
@@ -357,7 +347,17 @@
         
         
         <span>
-            <a href="/categories/Archive/" style=background:#00a596>
+            <a href="/categories/Update/" style=background:#00a596>
+                <span class="icon">
+                    <a-icon type="book" theme="filled" /></span>
+                Update
+            </a>
+        </span>
+        
+        
+        
+        <span>
+            <a href="/categories/Archive/" style=background:#00bcd4>
                 <span class="icon">
                     <a-icon type="book" theme="filled" /></span>
                 Archive
@@ -415,7 +415,7 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Childhood" style=color:#00a596>
+                                <a href="/tags/Childhood" style=color:#ff7d73>
                                     Childhood
                                 </a>
                             </span>
@@ -429,7 +429,7 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Thoughts" style=color:#ff7d73>
+                                <a href="/tags/Thoughts" style=color:#00bcd4>
                                     Thoughts
                                 </a>
                             </span>
@@ -479,7 +479,7 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Happiness" style=color:#00bcd4>
+                                <a href="/tags/Happiness" style=color:#ff7d73>
                                     Happiness
                                 </a>
                             </span>
@@ -529,7 +529,7 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Procrastination" style=color:#00a596>
+                                <a href="/tags/Procrastination" style=color:#03a9f4>
                                     Procrastination
                                 </a>
                             </span>
@@ -586,21 +586,21 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Procrastination" style=color:#ff7d73>
+                                <a href="/tags/Procrastination" style=color:#ffa2c4>
                                     Procrastination
                                 </a>
                             </span>
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Self" style=color:#ff7d73>
+                                <a href="/tags/Self" style=color:#ffa2c4>
                                     Self
                                 </a>
                             </span>
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Productivity" style=color:#00a596>
+                                <a href="/tags/Productivity" style=color:#03a9f4>
                                     Productivity
                                 </a>
                             </span>
@@ -650,15 +650,15 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Language" style=color:#00a596>
-                                    Language
+                                <a href="/tags/Thoughts" style=color:#ffa2c4>
+                                    Thoughts
                                 </a>
                             </span>
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Thoughts" style=color:#ff7d73>
-                                    Thoughts
+                                <a href="/tags/Language" style=color:#ff7d73>
+                                    Language
                                 </a>
                             </span>
                             
@@ -777,18 +777,19 @@
         return true;
     }
 
-    function setUrlLang(lang) {
-        var url = new URL(window.location.href);
-        url.searchParams.set('lang', lang);
-        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
-    }
-
     function setPaginationLang(lang) {
         document.querySelectorAll('.page-current a').forEach(function (link) {
             var url = new URL(link.getAttribute('href'), window.location.origin);
-            url.searchParams.set('lang', lang);
+            url.searchParams.delete('lang');
             link.setAttribute('href', url.pathname + url.search + url.hash);
         });
+    }
+
+    function removeUrlLang() {
+        var url = new URL(window.location.href);
+        if (!url.searchParams.has('lang')) return;
+        url.searchParams.delete('lang');
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
     }
 
     function hasLang(node, lang) {
@@ -889,7 +890,7 @@
         lang = normalizeLang(lang);
         localStorage.setItem('user-lang', lang);
         if (redirectToLangRoute(lang)) return;
-        setUrlLang(lang);
+        removeUrlLang();
         applyLanguage(lang);
     }
 

@@ -144,7 +144,7 @@
         }
     })();
     </script>
-    <link rel="icon" href="/./images/avatar.png">
+    <link rel="icon" href="/images/avatar.png">
     <link rel="stylesheet" href="/css/antd.min.css">
     
     <link rel="stylesheet" href="/css/full-theme.css">
@@ -383,7 +383,7 @@
 <p>以下是一些我喜欢的曲目，和我的赏析，仅供参考~</p>
 <hr>
 <h2 id="Hielan’-Laddie"><a href="#Hielan’-Laddie" class="headerlink" title="Hielan’ Laddie"></a>Hielan’ Laddie</h2><p>（苏格兰风笛似乎是转调乐器，但我不管了，我就按照自己听到的音来）</p>
-<p>（欢迎致邮到 <a href="mailto:&#x31;&#x40;&#121;&#117;&#122;&#104;&#111;&#117;&#46;&#x6d;&#x79;">1@yuzhou.my</a> 纠正错误，我也想了解这个美妙的乐器）</p>
+<p>（欢迎致邮到 <a href="mailto:&#x31;&#x40;&#121;&#117;&#x7a;&#104;&#x6f;&#x75;&#46;&#x6d;&#x79;">1@yuzhou.my</a> 纠正错误，我也想了解这个美妙的乐器）</p>
 <p>这似乎是苏格兰风笛少有的降E调曲目，其他好像都是降B调。</p>
 <iframe width="100%" height="300" src="https://www.youtube.com/embed/KUIOtA8LPec?si=ZJHEag2e52qG9Usx" frameborder="0" allowfullscreen></iframe>
 
@@ -425,7 +425,7 @@
         
         <span class="tag">
             
-            <a href="/tags/Music" style=color:#03a9f4>
+            <a href="/tags/Music" style=color:#00a596>
                 Music
             </a>
         </span>
@@ -554,18 +554,19 @@
         return true;
     }
 
-    function setUrlLang(lang) {
-        var url = new URL(window.location.href);
-        url.searchParams.set('lang', lang);
-        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
-    }
-
     function setPaginationLang(lang) {
         document.querySelectorAll('.page-current a').forEach(function (link) {
             var url = new URL(link.getAttribute('href'), window.location.origin);
-            url.searchParams.set('lang', lang);
+            url.searchParams.delete('lang');
             link.setAttribute('href', url.pathname + url.search + url.hash);
         });
+    }
+
+    function removeUrlLang() {
+        var url = new URL(window.location.href);
+        if (!url.searchParams.has('lang')) return;
+        url.searchParams.delete('lang');
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
     }
 
     function hasLang(node, lang) {
@@ -666,7 +667,7 @@
         lang = normalizeLang(lang);
         localStorage.setItem('user-lang', lang);
         if (redirectToLangRoute(lang)) return;
-        setUrlLang(lang);
+        removeUrlLang();
         applyLanguage(lang);
     }
 
