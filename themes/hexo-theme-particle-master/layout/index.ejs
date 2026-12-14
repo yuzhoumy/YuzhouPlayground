@@ -1,4 +1,14 @@
-<div id="home-head" style=<%- theme.home_background %>>
+<%
+    var rootlink = config.root;
+    var homeBackgroundStyle = Array.isArray(theme.home_background)
+        ? theme.home_background.join(';')
+        : theme.home_background;
+    homeBackgroundStyle = homeBackgroundStyle.replace(/url\(['"]?([^'")]+)['"]?\)/g, function (match, assetPath) {
+        if (/^(?:[a-z]+:|\/|#|data:)/i.test(assetPath)) return match;
+        return "url('" + rootlink + assetPath.replace(/^\.?\//, '') + "')";
+    });
+%>
+<div id="home-head" style="<%- homeBackgroundStyle %>">
     <script>
         var menu = document.getElementById("menu")
         menu.className += " menu-color"

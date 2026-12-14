@@ -363,6 +363,129 @@ hexo.extend.helper.register('primary_post_variant', function primaryPostVariant(
   return primaryPostFor(hexo, post);
 });
 
+function plainTextLength(html) {
+  const text = String(html || '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&#(?:x([0-9a-f]+)|(\d+));/gi, (match, hex, dec) =>
+      String.fromCodePoint(parseInt(hex || dec, hex ? 16 : 10)))
+    .replace(/&(?:amp|lt|gt|quot|apos);/gi, match => ({
+      '&amp;': '&',
+      '&lt;': '<',
+      '&gt;': '>',
+      '&quot;': '"',
+      '&apos;': "'"
+    })[match.toLowerCase()] || match);
+  return Array.from(text).length;
+}
+
+function countMedia(html) {
+  return (String(html || '').match(/<(?:img|video|iframe)\b[^>]*>/gi) || []).length;
+}
+
+hexo.extend.helper.register('home_feed_content', function homeFeedContent(html, characterLimit) {
+  const source = String(html || '');
+  const limit = Number.isFinite(Number(characterLimit)) ? Math.max(1, parseInt(characterLimit, 10)) : 500;
+  const textLength = plainTextLength(source);
+  const mediaCount = countMedia(source);
+
+  if (textLength <= limit && mediaCount < 2) return source;
+
+  const inlineTags = new Set(['a', 'abbr', 'b', 'code', 'em', 'i', 'mark', 's', 'small', 'span', 'strong', 'sub', 'sup', 'u']);
+  const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+  const parts = [];
+  const openTags = [];
+  let textCharacters = 0;
+  let visibleMediaCount = 0;
+  let stopAfterClosingMedia = null;
+  let stopped = false;
+  const mixedPattern = /<!--[\s\S]*?-->|<![^>]*>|<\/?[a-z][^>]*>|[^<]+/gi;
+  let mixed;
+  while (!stopped && (mixed = mixedPattern.exec(source))) {
+    const token = mixed[0];
+
+    if (token.startsWith('<')) {
+      if (token.startsWith('<!--') || token.startsWith('<!')) {
+        parts.push(token);
+        continue;
+      }
+
+      const closingMatch = token.match(/^<\/([a-z][\w-]*)/i);
+      if (closingMatch) {
+        const tagName = closingMatch[1].toLowerCase();
+        parts.push(token);
+        const openIndex = openTags.lastIndexOf(tagName);
+        if (openIndex !== -1) openTags.splice(openIndex, 1);
+        if (stopAfterClosingMedia === tagName) stopped = true;
+        if (textCharacters >= limit && inlineTags.has(tagName)) stopped = true;
+        continue;
+      }
+
+      const openingMatch = token.match(/^<([a-z][\w-]*)/i);
+      const tagName = openingMatch ? openingMatch[1].toLowerCase() : '';
+      parts.push(token);
+
+      if (['img', 'video', 'iframe'].includes(tagName)) {
+        visibleMediaCount++;
+        if (tagName === 'img' && visibleMediaCount >= 2) stopped = true;
+        if (['video', 'iframe'].includes(tagName) && visibleMediaCount >= 2) {
+          stopAfterClosingMedia = tagName;
+        }
+      } else if (!voidTags.has(tagName)) {
+        openTags.push(tagName);
+      }
+      continue;
+    }
+
+    const remaining = limit - textCharacters;
+    const inInlineFormat = openTags.some(tagName => inlineTags.has(tagName));
+
+    if (textCharacters >= limit && !inInlineFormat) {
+      stopped = true;
+      continue;
+    }
+
+    if (textCharacters + Array.from(token).length <= limit) {
+      parts.push(token);
+      textCharacters += Array.from(token).length;
+      continue;
+    }
+
+    if (inInlineFormat) {
+      parts.push(token);
+      textCharacters += Array.from(token).length;
+      continue;
+    }
+
+    const characters = Array.from(token);
+    let cut = Math.max(0, remaining);
+    if (cut < characters.length) {
+      const segment = characters.slice(0, cut).join('');
+      const boundary = Math.max(segment.lastIndexOf(' '), segment.lastIndexOf('\n'));
+      if (boundary > 0) cut = boundary + 1;
+    }
+    parts.push(characters.slice(0, cut).join(''));
+    textCharacters += cut;
+    stopped = true;
+  }
+
+  for (let index = openTags.length - 1; index >= 0; index--) {
+    if (inlineTags.has(openTags[index])) {
+      parts.push(`</${openTags[index]}>`);
+    }
+  }
+
+  parts.push(' ......');
+
+  for (let index = openTags.length - 1; index >= 0; index--) {
+    if (!inlineTags.has(openTags[index])) {
+      parts.push(`</${openTags[index]}>`);
+    }
+  }
+
+  return parts.join('');
+});
+
 hexo.extend.helper.register('post_group_key', function postGroupKey(post) {
   const source = parseLangSource(post && post.source);
   if (!source || source.type !== 'post') return (post && (post.source || post.path || post._id)) || '';

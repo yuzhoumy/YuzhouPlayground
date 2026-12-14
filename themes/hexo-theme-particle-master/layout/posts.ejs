@@ -4,6 +4,7 @@ var homePosts = [];
 site.posts.forEach(function(post){
     if (is_primary_post_variant(post)) homePosts.push(post);
 });
+var homePostCharacterLimit = parseInt(theme.home_post_character_limit, 10) || 500;
 %>
 <div data-feed-list data-page-number="<%- page.current %>" data-per-page="<%- config.index_generator.per_page %>">
 <% homePosts.forEach(function(post){ %>
@@ -42,12 +43,7 @@ site.posts.forEach(function(post){
     <div class="excerpt">
         <% variants.forEach(function(variant){ %>
         <div class="content" v-pre data-lang-content="<%- variant.lang %>">
-            <% if(variant.excerpt && variant.excerpt.length != 0){ %>
-            <%- variant.excerpt %>
-            <% } %>
-            <% if(!variant.excerpt || variant.excerpt.length == 0){ %>
-            <%- variant.content %>
-            <% } %>
+            <%- home_feed_content(variant.content, homePostCharacterLimit) %>
         </div>
         <% }) %>
     </div>

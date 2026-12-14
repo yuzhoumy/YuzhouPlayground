@@ -1,7 +1,10 @@
+<%
+    var rootlink = config.root;
+%>
 <a-affix :offset-top="card_top">
     <a-card class="card-style" style="width: 300px">
         <div class="avatar">
-            <img src="<%- theme.profile_picture %> " alt="å¤´åƒ">
+            <img src="<%- rootlink %><%- theme.profile_picture.replace(/^\.?\//, '') %>" alt="Profile picture">
         </div>
         <div class="name">
             <%- config.author %>
@@ -22,7 +25,7 @@
                     <a-icon type="<%- theme.card.icon_links[key].icon.name %>"
                         theme="<%- theme.card.icon_links[key].icon.theme %>" />
                     <% }else{ %>
-                    <img width="18px" height="18px" src="<%- theme.card.icon_links[key].icon.src %>" alt="<%- key %>">
+                    <img width="18px" height="18px" src="<%- rootlink %><%- theme.card.icon_links[key].icon.src.replace(/^\.?\//, '') %>" alt="<%- key %>">
                     <% } %>
                 </a>
             </span>

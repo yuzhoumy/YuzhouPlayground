@@ -172,7 +172,7 @@
         }
     })();
     </script>
-    <link rel="icon" href="<%- rootlink %><%- theme.head_img %>">
+    <link rel="icon" href="<%- rootlink %><%- theme.head_img.replace(/^\.?\//, '') %>">
     <link rel="stylesheet" href="<%- rootlink %>css/antd.min.css">
     <% if(theme.style == "night"){ %>
     <link rel="stylesheet" href="<%- rootlink %>css/night-theme.css">
