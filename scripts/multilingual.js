@@ -362,6 +362,13 @@ function primaryPostFor(hexo, post) {
 hexo.extend.helper.register('primary_post_variant', function primaryPostVariant(post) {
   return primaryPostFor(hexo, post);
 });
+hexo.extend.helper.register('gitalk_post_id', function gitalkPostId(post) {
+  const primaryPost = primaryPostFor(hexo, post);
+  const id = url_for.call(this, primaryPost.path);
+  return id.length < 50
+    ? id
+    : createSha1Hash().update(id).digest('hex');
+});
 
 function plainTextLength(html) {
   const text = String(html || '')
