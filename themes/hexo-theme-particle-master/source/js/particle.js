@@ -38,31 +38,43 @@ window.addEventListener('load', updateHomeCardVisibility)
 document.addEventListener('DOMContentLoaded', updateHomeCardVisibility)
 updateHomeCardVisibility()
 
+document.addEventListener("click", function (event) {
+    var button = event.target.closest(".video-load[data-video-src]")
+    if (!button || button.dataset.loading === "true") return
 
-hljs.initHighlightingOnLoad();
-var pre_blocks = document.getElementsByTagName("pre")
-for (var i = 0; i < pre_blocks.length; i++) {
-    var code_block_class = pre_blocks[i].firstChild.className
-    var language = code_block_class
-    if (language == "") language = "Text"
-    var language_html = "<div class='language'>" + language + "</div>"
-    pre_blocks[i].innerHTML += language_html
+    button.dataset.loading = "true"
+    var video = document.createElement("video")
+    video.controls = true
+    video.playsInline = true
+    video.preload = "metadata"
+    video.style.width = "100%"
+    video.style.height = "300px"
+    var poster = button.querySelector("img")
+    if (poster) video.poster = poster.currentSrc || poster.src
+    video.src = button.dataset.videoSrc
+    button.replaceWith(video)
+    var playPromise = video.play()
+    if (playPromise && playPromise.catch) playPromise.catch(function () {})
+})
+
+var preBlocks = document.querySelectorAll("pre")
+if (preBlocks.length) {
+    preBlocks.forEach(function (pre) {
+        var code = pre.querySelector("code")
+        var label = document.createElement("div")
+        label.className = "language"
+        label.textContent = code && code.className ? code.className : "Text"
+        pre.appendChild(label)
+    })
+
+    var scriptBase = new URL(".", document.currentScript.src).href
+    var highlightScript = document.createElement("script")
+    highlightScript.src = new URL("highlight.min.js", scriptBase).href
+    highlightScript.onload = function () {
+        preBlocks.forEach(function (pre) {
+            var code = pre.querySelector("code")
+            if (code) window.hljs.highlightBlock(code)
+        })
+    }
+    document.head.appendChild(highlightScript)
 }
-
-// Browser (fetch API)  
-fetch("https://abc123.ngrok.io/api/data", {  
-  headers: {  
-    "ngrok-skip-browser-warning": "1" // Add the header here  
-  }  
-})  
-.then(response => response.json())  
-.then(data => console.log(data));  
- 
-// Node.js (using axios)  
-const axios = require("axios");  
-axios.get("https://abc123.ngrok.io/api/data", {  
-  headers: {  
-    "ngrok-skip-browser-warning": "1"  
-  }  
-})  
-.then(response => console.log(response.data));  
