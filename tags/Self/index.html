@@ -337,7 +337,7 @@
         
         
         <span>
-            <a href="/tags/Childhood/" style=background:#ff7d73>
+            <a href="/tags/Childhood/" style=background:#ffa2c4>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -359,7 +359,7 @@
         
         
         <span>
-            <a href="/tags/Thoughts/" style=background:#ff7d73>
+            <a href="/tags/Thoughts/" style=background:#03a9f4>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -370,7 +370,7 @@
         
         
         <span>
-            <a href="/tags/Blog/" style=background:#ffa2c4>
+            <a href="/tags/Blog/" style=background:#00a596>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -381,7 +381,7 @@
         
         
         <span>
-            <a href="/tags/Language/" style=background:#00a596>
+            <a href="/tags/Language/" style=background:#ffa2c4>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -392,7 +392,7 @@
         
         
         <span>
-            <a href="/tags/Study-Stuff/" style=background:#00a596>
+            <a href="/tags/Study-Stuff/" style=background:#03a9f4>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -403,7 +403,7 @@
         
         
         <span>
-            <a href="/tags/Music/" style=background:#00a596>
+            <a href="/tags/Music/" style=background:#ffa2c4>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -414,7 +414,7 @@
         
         
         <span>
-            <a href="/tags/Procrastination/" style=background:#00bcd4>
+            <a href="/tags/Procrastination/" style=background:#ffa2c4>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -436,7 +436,7 @@
         
         
         <span>
-            <a href="/tags/Productivity/" style=background:#00a596>
+            <a href="/tags/Productivity/" style=background:#00bcd4>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -458,7 +458,7 @@
         
         
         <span>
-            <a href="/tags/Malaysia/" style=background:#ffa2c4>
+            <a href="/tags/Malaysia/" style=background:#03a9f4>
                 <span class="icon">
                     <a-icon type="tag" theme="filled" />
                 </span>
@@ -514,7 +514,7 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Self" style=color:#00a596>
+                                <a href="/tags/Self" style=color:#03a9f4>
                                     Self
                                 </a>
                             </span>
@@ -571,14 +571,14 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Self" style=color:#ff7d73>
+                                <a href="/tags/Self" style=color:#ffa2c4>
                                     Self
                                 </a>
                             </span>
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Productivity" style=color:#00bcd4>
+                                <a href="/tags/Productivity" style=color:#00a596>
                                     Productivity
                                 </a>
                             </span>
@@ -635,7 +635,7 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Happiness" style=color:#03a9f4>
+                                <a href="/tags/Happiness" style=color:#00bcd4>
                                     Happiness
                                 </a>
                             </span>
@@ -649,7 +649,7 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Self" style=color:#00a596>
+                                <a href="/tags/Self" style=color:#00bcd4>
                                     Self
                                 </a>
                             </span>
@@ -722,6 +722,9 @@
         mounted: function () {
             var that = this
             window.addEventListener('scroll', function (e) {
+                // Keep the mobile menu mounted while its language dropdown is open.
+                // Small touch scrolls inside the dropdown can bubble to window.
+                if (document.querySelector('.mobile-language-options.is-open')) return
                 that.menu_show = false
             })
         },
@@ -937,6 +940,7 @@
     });
 })();
 </script>
+
 </body>
 
 </html>
