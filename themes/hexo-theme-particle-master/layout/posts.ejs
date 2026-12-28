@@ -5,9 +5,11 @@ site.posts.forEach(function(post){
     if (is_primary_post_variant(post)) homePosts.push(post);
 });
 var homePostCharacterLimit = parseInt(theme.home_post_character_limit, 10) || 500;
+var pagePosts = (page.posts && page.posts.toArray ? page.posts.toArray() : homePosts)
+    .filter(function(post){ return is_primary_post_variant(post); });
 %>
 <div data-feed-list data-page-number="<%- page.current %>" data-per-page="<%- config.index_generator.per_page %>">
-<% homePosts.forEach(function(post){ %>
+<% pagePosts.forEach(function(post){ %>
 <% var variants = post_language_entries(post); %>
 <div class="post" data-feed-post data-post-langs="<%- variants.map(function(variant){ return variant.lang; }).join(' ') %>" style="display:none">
 

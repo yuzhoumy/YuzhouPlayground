@@ -119,4 +119,4 @@ gitalk:
 style: full
 
 # Maximum number of characters shown when the home feed needs to truncate a post
-home_post_character_limit: 500
+home_post_character_limit: 200

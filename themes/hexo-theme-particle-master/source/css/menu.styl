@@ -1,3 +1,6 @@
+language-dropdown-radius = 10px
+language-dropdown-border = 1px solid rgba(0, 0, 0, 0.08)
+
 #menu
     user-select none
     z-index 105
@@ -84,11 +87,14 @@
                 top calc(100% + 8px)
                 right 0
                 min-width 160px
+                max-height calc(100vh - 70px)
+                box-sizing border-box
                 background menu-default-background
-                border 1px solid rgba(0, 0, 0, 0.08)
-                border-radius 10px
+                border language-dropdown-border
+                border-radius language-dropdown-radius
                 box-shadow 0 12px 30px rgba(0, 0, 0, 0.15)
-                overflow hidden
+                overflow-x hidden
+                overflow-y auto
                 display none
                 z-index 5
 
@@ -105,6 +111,7 @@
                     cursor pointer
                     appearance none
                     -webkit-appearance none
+                    box-sizing border-box
 
                     &:hover
                         background rgba(0, 0, 0, 0.06)
@@ -149,32 +156,49 @@
                 flex-direction column
                 align-items center
                 margin-top 12px
+                width 100%
 
                 .global-language-trigger
-                    width min(220px, 80%)
+                    width min(200px, 80%)
+                    min-height 36px
                     justify-content center
-                    border 1px solid rgba(255, 255, 255, 0.35)
-                    border-radius 999px
-                    background transparent
-                    color menu-default-font
-                    padding 8px 12px
-                    font-weight bold
-                    font-family inherit
+                    border 0
 
                 .global-language-dropdown
-                    width min(220px, 80%)
+                    width min(200px, 80%)
+                    max-height min(240px, 40vh)
                     margin-top 6px
-                    border-radius 10px
-                    background rgba(255, 255, 255, 0.95)
-                    box-shadow 0 8px 20px rgba(0, 0, 0, 0.12)
+                    overflow-y auto
+                    box-sizing border-box
+                    background menu-default-background
+                    border language-dropdown-border
+                    border-radius language-dropdown-radius
+                    box-shadow 0 12px 30px rgba(0, 0, 0, 0.15)
                     display none
                     flex-direction column
 
                     .global-language-option
-                        color #233
+                        width 100%
+                        display block
                         padding 10px 12px
+                        border 0
+                        background transparent
+                        text-align left
+                        color menu-default-font
+                        font-family inherit
+                        font-weight 600
+                        cursor pointer
+                        appearance none
+                        -webkit-appearance none
+                        box-sizing border-box
+
+                        &:hover
+                            background rgba(0, 0, 0, 0.06)
 
                 &.is-open
+                    .global-language-trigger
+                        background menu-default-background
+
                     .global-language-dropdown
                         display flex
 
@@ -207,12 +231,16 @@
         background transparent !important
         border-color rgba(255, 255, 255, 0.32) !important
 
+    .mobile-language-options .global-language-trigger
+        background menu-default-background !important
+
     .global-language-menu .global-language-dropdown,
     .mobile-language-options .global-language-dropdown
-        background rgba(0, 0, 0, 0.18) !important
+        background rgba(0, 0, 0, 0.72) !important
         border 1px solid rgba(255, 255, 255, 0.24) !important
         box-shadow 0 12px 30px rgba(0, 0, 0, 0.18) !important
-        backdrop-filter blur(10px)
+        -webkit-backdrop-filter none !important
+        backdrop-filter none !important
 
     .global-language-menu .global-language-option,
     .mobile-language-options .global-language-option

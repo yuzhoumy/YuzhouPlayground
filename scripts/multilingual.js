@@ -3,6 +3,7 @@
 const { createSha1Hash, Permalink, slugize, url_for } = require('hexo-util');
 const pathUtil = require('path');
 const moment = require('moment-timezone');
+const paginate = require('hexo-pagination');
 
 const LANG_ORDER = ['en', 'zh-TW', 'zh-CN', 'my'];
 const LANG_LABELS = {
@@ -391,7 +392,10 @@ function countMedia(html) {
 }
 
 hexo.extend.helper.register('home_feed_content', function homeFeedContent(html, characterLimit) {
-  const source = String(html || '');
+  const source = String(html || '').replace(/<video\b([^>]*)>/gi, (tag, attributes) => {
+    const safeAttributes = attributes.replace(/\s+preload\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '');
+    return `<video${safeAttributes} preload="none">`;
+  });
   const limit = Number.isFinite(Number(characterLimit)) ? Math.max(1, parseInt(characterLimit, 10)) : 500;
   const textLength = plainTextLength(source);
   const mediaCount = countMedia(source);
@@ -514,4 +518,27 @@ hexo.extend.helper.register('language_route_map', function languageRouteMap(item
 
 hexo.extend.helper.register('post_langs', function postLangs(post) {
   return postVariantEntries(hexo, post).map(entry => entry.lang).join(' ');
+});
+
+// The stock index generator paginates every translated source file separately.
+// Paginate only each post group's primary variant so every homepage page has
+// visible posts and the configured per_page count matches the rendered cards.
+hexo.extend.generator.register('index', function generatePrimaryPostIndex(locals) {
+  const config = this.config;
+  const primaryPosts = locals.posts.sort(config.index_generator.order_by).toArray()
+    .filter(post => {
+      const source = parseLangSource(post && post.source);
+      return !source || source.type !== 'post' ||
+        defaultEntry(groupForPost(hexo, source)).source.lang === source.lang;
+    })
+
+  primaryPosts.sort((a, b) => (b.sticky || 0) - (a.sticky || 0));
+
+  const paginationDir = config.index_generator.pagination_dir || config.pagination_dir || 'page';
+  return paginate(config.index_generator.path || '', primaryPosts, {
+    perPage: config.index_generator.per_page,
+    layout: config.index_generator.layout || ['index', 'archive'],
+    format: `${paginationDir}/%d/`,
+    data: { __index: true }
+  });
 });
