@@ -2,6 +2,7 @@
 
 const { createSha1Hash, Permalink, slugize, url_for } = require('hexo-util');
 const pathUtil = require('path');
+const fs = require('fs');
 const moment = require('moment-timezone');
 const paginate = require('hexo-pagination');
 
@@ -390,6 +391,15 @@ function plainTextLength(html) {
 function countMedia(html) {
   return (String(html || '').match(/<(?:img|video|iframe)\b[^>]*>/gi) || []).length;
 }
+
+hexo.extend.helper.register('home_background_images', function homeBackgroundImages(directory) {
+  const sourceDir = pathUtil.join(hexo.base_dir, 'source', 'images', directory);
+  if (!fs.existsSync(sourceDir)) return [];
+  return fs.readdirSync(sourceDir)
+    .filter(name => /\.(?:webp|png|jpe?g)$/i.test(name))
+    .sort((a, b) => a.localeCompare(b))
+    .map(name => url_for.call(this, 'images/' + directory + '/' + name));
+});
 
 hexo.extend.helper.register('home_feed_content', function homeFeedContent(html, characterLimit) {
   const source = String(html || '').replace(/<video\b([^>]*)>/gi, (tag, attributes) => {

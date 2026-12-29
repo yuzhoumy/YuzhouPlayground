@@ -1,14 +1,10 @@
 <%
-    var rootlink = config.root;
-    var homeBackgroundStyle = Array.isArray(theme.home_background)
-        ? theme.home_background.join(';')
-        : theme.home_background;
-    homeBackgroundStyle = homeBackgroundStyle.replace(/url\(['"]?([^'")]+)['"]?\)/g, function (match, assetPath) {
-        if (/^(?:[a-z]+:|\/|#|data:)/i.test(assetPath)) return match;
-        return "url('" + rootlink + assetPath.replace(/^\.?\//, '') + "')";
-    });
+    var homeBackgrounds = home_background_images('home-background');
+    var mobileHomeBackgrounds = home_background_images('home-background-mobile');
+    var desktopBackground = homeBackgrounds.length ? homeBackgrounds[0] : '';
+    var mobileBackground = mobileHomeBackgrounds.length ? mobileHomeBackgrounds[0] : desktopBackground;
 %>
-<div id="home-head" style="<%- homeBackgroundStyle %>">
+<div id="home-head"<% if(desktopBackground){ %> style="background-image:url('<%- desktopBackground %>');--mobile-home-background:url('<%- mobileBackground %>')"<% } %>>
     <script>
         var menu = document.getElementById("menu")
         menu.className += " menu-color"

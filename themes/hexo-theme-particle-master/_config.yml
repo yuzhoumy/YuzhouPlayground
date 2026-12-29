@@ -12,20 +12,8 @@ profile_picture: ./images/profile_picture.jpg
 # home page head info block
 head_block_enable: true
 
-# home page head background style.
-# If you use a picture as background, you must use the css background-image attribute instead of the background attribute.
-# Use image as background ==> home_background: "background-image:url('../home.jpg')"
-# Use a color as background ==> home_background: "background: balck"
-home_background: 
-  - "background-image:url('images/background/mononoke.webp')"
-
-home_background_mobile: 
-  - "background-image:url('images/background/mononoke.webp')"
-  - "background-image:url('images/background/cuteboy.webp')"
-  - "background-image:url('images/background/protrait-1.webp')"
-  - "background-image:url('images/background/protrait-2.webp')"
-  - "background-image:url('images/background/protrait-3.webp')"
-  - "background-image:url('images/background/protrait-4.webp')"
+# Home background images are discovered from source/images/home-background/ and
+# source/images/home-background-mobile/ automatically.
 
 # Particle theme icon is adopts the ant design vue icons
 # Linkï¼šhttps://www.antdv.com/components/icon-cn/

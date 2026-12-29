@@ -163,6 +163,17 @@ language-dropdown-border = 1px solid rgba(0, 0, 0, 0.08)
                     min-height 36px
                     justify-content center
                     border 0
+                    background menu-default-background
+                    color menu-default-font
+                    outline none
+                    box-shadow none
+                    -webkit-tap-highlight-color transparent
+
+                    &:hover, &:focus, &:focus-visible, &:active
+                        background menu-default-background
+                        color menu-default-font
+                        outline none
+                        box-shadow none
 
                 .global-language-dropdown
                     width min(200px, 80%)
@@ -196,9 +207,6 @@ language-dropdown-border = 1px solid rgba(0, 0, 0, 0.08)
                             background rgba(0, 0, 0, 0.06)
 
                 &.is-open
-                    .global-language-trigger
-                        background menu-default-background
-
                     .global-language-dropdown
                         display flex
 
@@ -231,12 +239,19 @@ language-dropdown-border = 1px solid rgba(0, 0, 0, 0.08)
         background transparent !important
         border-color rgba(255, 255, 255, 0.32) !important
 
-    .mobile-language-options .global-language-trigger
-        background menu-default-background !important
+    .mobile-language-options .global-language-trigger,
+    .mobile-language-options .global-language-trigger:hover,
+    .mobile-language-options .global-language-trigger:focus,
+    .mobile-language-options .global-language-trigger:focus-visible,
+    .mobile-language-options .global-language-trigger:active
+        color menu-index-font !important
+        background menu-index-background !important
+        outline none !important
+        box-shadow none !important
 
     .global-language-menu .global-language-dropdown,
     .mobile-language-options .global-language-dropdown
-        background rgba(0, 0, 0, 0.72) !important
+        background menu-index-background !important
         border 1px solid rgba(255, 255, 255, 0.24) !important
         box-shadow 0 12px 30px rgba(0, 0, 0, 0.18) !important
         -webkit-backdrop-filter none !important
