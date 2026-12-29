@@ -538,6 +538,11 @@
             var showPost = index >= start && index < end;
             post.style.display = showPost ? '' : 'none';
             applyLangContent(post, lang, 'block');
+            post.querySelectorAll('video').forEach(function (video) {
+                var variant = video.closest('[data-lang-content]');
+                var isVisible = showPost && variant && variant.getAttribute('data-lang-content') === lang;
+                video.preload = isVisible ? 'metadata' : 'none';
+            });
         });
     }
 

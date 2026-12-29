@@ -337,7 +337,7 @@
         
         
         <span>
-            <a href="/categories/Life/" style=background:#00a596>
+            <a href="/categories/Life/" style=background:#03a9f4>
                 <span class="icon">
                     <a-icon type="book" theme="filled" /></span>
                 Life
@@ -357,7 +357,7 @@
         
         
         <span>
-            <a href="/categories/Archive/" style=background:#03a9f4>
+            <a href="/categories/Archive/" style=background:#00bcd4>
                 <span class="icon">
                     <a-icon type="book" theme="filled" /></span>
                 Archive
@@ -423,14 +423,14 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Blog" style=color:#00a596>
+                                <a href="/tags/Blog" style=color:#ffa2c4>
                                     Blog
                                 </a>
                             </span>
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Language" style=color:#03a9f4>
+                                <a href="/tags/Language" style=color:#ffa2c4>
                                     Language
                                 </a>
                             </span>
@@ -647,6 +647,11 @@
             var showPost = index >= start && index < end;
             post.style.display = showPost ? '' : 'none';
             applyLangContent(post, lang, 'block');
+            post.querySelectorAll('video').forEach(function (video) {
+                var variant = video.closest('[data-lang-content]');
+                var isVisible = showPost && variant && variant.getAttribute('data-lang-content') === lang;
+                video.preload = isVisible ? 'metadata' : 'none';
+            });
         });
     }
 

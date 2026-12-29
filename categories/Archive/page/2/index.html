@@ -337,7 +337,7 @@
         
         
         <span>
-            <a href="/categories/Life/" style=background:#ff7d73>
+            <a href="/categories/Life/" style=background:#00bcd4>
                 <span class="icon">
                     <a-icon type="book" theme="filled" /></span>
                 Life
@@ -347,7 +347,7 @@
         
         
         <span>
-            <a href="/categories/Update/" style=background:#03a9f4>
+            <a href="/categories/Update/" style=background:#00a596>
                 <span class="icon">
                     <a-icon type="book" theme="filled" /></span>
                 Update
@@ -423,7 +423,7 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Study-Stuff" style=color:#ff7d73>
+                                <a href="/tags/Study-Stuff" style=color:#ffa2c4>
                                     Study Stuff
                                 </a>
                             </span>
@@ -434,7 +434,6 @@
                 </a-card>
             </a-timeline-item>
         </a-timeline>
-        
         
         
         
@@ -483,7 +482,7 @@
                             
                             <span class="tag">
                                 
-                                <a href="/tags/Music" style=color:#00a596>
+                                <a href="/tags/Music" style=color:#03a9f4>
                                     Music
                                 </a>
                             </span>
@@ -494,6 +493,7 @@
                 </a-card>
             </a-timeline-item>
         </a-timeline>
+        
         
         
         
@@ -669,6 +669,11 @@
             var showPost = index >= start && index < end;
             post.style.display = showPost ? '' : 'none';
             applyLangContent(post, lang, 'block');
+            post.querySelectorAll('video').forEach(function (video) {
+                var variant = video.closest('[data-lang-content]');
+                var isVisible = showPost && variant && variant.getAttribute('data-lang-content') === lang;
+                video.preload = isVisible ? 'metadata' : 'none';
+            });
         });
     }
 

@@ -371,7 +371,7 @@
     </div>
     
     <div class="content" v-pre>
-        <p><img src="/images/post/alimuthuahock.jpg" alt="Ali Muthu &amp; Ah Hock"><br>Ali, Muthu &amp; Ah Hock, Dang Wangi店</p>
+        <p><img src="/images/post/alimuthuahock.webp" alt="Ali Muthu &amp; Ah Hock"><br>Ali, Muthu &amp; Ah Hock, Dang Wangi店</p>
 <p>我今年17岁，是高中生，不知从何时开始，我便几乎完全地将自己沉浸在学业之中，不再思考自己的未来了。<br>对我这个鲜少瞳景未来的人来说，若你问我“理想的生活”是什么？我的脑袋是空荡荡的…… 因此，我就从比较近的地方，“理想的周末”，开始说起吧！</p>
 <blockquote>
 <p>BlogBlog 同乐会<br>这是我的 <a target="_blank" rel="noopener" href="https://blogblog.club/party/">“BlogBlog 同乐会 - 2026 年 3 月”</a> 的投稿文章。本月主题是 <a target="_blank" rel="noopener" href="https://alexhsu.com/perfect-days">“理想的日常”</a>，由 <a target="_blank" rel="noopener" href="https://alexhsu.com/">Alex Hsu</a> 主持。如果你有自己的部落格，欢迎一起来参加！</p>
@@ -406,7 +406,7 @@
         
         <span class="tag">
             
-            <a href="/tags/Happiness" style=color:#00a596>
+            <a href="/tags/Happiness" style=color:#03a9f4>
                 Happiness
             </a>
         </span>
@@ -600,6 +600,11 @@
             var showPost = index >= start && index < end;
             post.style.display = showPost ? '' : 'none';
             applyLangContent(post, lang, 'block');
+            post.querySelectorAll('video').forEach(function (video) {
+                var variant = video.closest('[data-lang-content]');
+                var isVisible = showPost && variant && variant.getAttribute('data-lang-content') === lang;
+                video.preload = isVisible ? 'metadata' : 'none';
+            });
         });
     }
 

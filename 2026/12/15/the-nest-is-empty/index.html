@@ -391,28 +391,28 @@
         
         <span class="tag">
             
-            <a href="/tags/Childhood" style=color:#00a596>
+            <a href="/tags/Childhood" style=color:#00bcd4>
                 Childhood
             </a>
         </span>
         
         <span class="tag">
             
-            <a href="/tags/Happiness" style=color:#ffa2c4>
+            <a href="/tags/Happiness" style=color:#ff7d73>
                 Happiness
             </a>
         </span>
         
         <span class="tag">
             
-            <a href="/tags/Thoughts" style=color:#ff7d73>
+            <a href="/tags/Thoughts" style=color:#00a596>
                 Thoughts
             </a>
         </span>
         
         <span class="tag">
             
-            <a href="/tags/Self" style=color:#ff7d73>
+            <a href="/tags/Self" style=color:#00bcd4>
                 Self
             </a>
         </span>
@@ -606,6 +606,11 @@
             var showPost = index >= start && index < end;
             post.style.display = showPost ? '' : 'none';
             applyLangContent(post, lang, 'block');
+            post.querySelectorAll('video').forEach(function (video) {
+                var variant = video.closest('[data-lang-content]');
+                var isVisible = showPost && variant && variant.getAttribute('data-lang-content') === lang;
+                video.preload = isVisible ? 'metadata' : 'none';
+            });
         });
     }
 

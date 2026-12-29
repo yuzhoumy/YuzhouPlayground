@@ -371,7 +371,7 @@
     </div>
     
     <div class="content" v-pre>
-        <p><img src="/images/post/modal-words.jpg" alt="Modal Words"><br><small style="color: grey;">KSSM英文課本，79頁</small></p>
+        <p><img src="/images/post/modal-words.webp" alt="Modal Words"><br><small style="color: grey;">KSSM英文課本，79頁</small></p>
 <p>我發現我在説話時，常常會下意識地否認自己的觀點，並加上一些“不自信詞語”，就好像爲自己的言論加上免責聲明一樣：</p>
 <ul>
 <li>“走這一條路可以去到市區 —— <strong>應該</strong>吧。”  </li>
@@ -406,14 +406,14 @@
         
         <span class="tag">
             
-            <a href="/tags/Thoughts" style=color:#00bcd4>
+            <a href="/tags/Thoughts" style=color:#03a9f4>
                 Thoughts
             </a>
         </span>
         
         <span class="tag">
             
-            <a href="/tags/Language" style=color:#00bcd4>
+            <a href="/tags/Language" style=color:#ffa2c4>
                 Language
             </a>
         </span>
@@ -607,6 +607,11 @@
             var showPost = index >= start && index < end;
             post.style.display = showPost ? '' : 'none';
             applyLangContent(post, lang, 'block');
+            post.querySelectorAll('video').forEach(function (video) {
+                var variant = video.closest('[data-lang-content]');
+                var isVisible = showPost && variant && variant.getAttribute('data-lang-content') === lang;
+                video.preload = isVisible ? 'metadata' : 'none';
+            });
         });
     }
 

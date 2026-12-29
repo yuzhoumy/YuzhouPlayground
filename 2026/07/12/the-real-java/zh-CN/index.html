@@ -374,7 +374,7 @@
         <blockquote>
 <p>这是我的<a target="_blank" rel="noopener" href="https://blogblog.club/party/">“BlogBlog 同乐会 - 2026 年 7 月 ”</a> 的投稿文章。本月主题是<a target="_blank" rel="noopener" href="https://shuaixin.cc/Fun-Fact/">“有趣的小知识或冷门概念”</a>，由<a target="_blank" rel="noopener" href="https://www.google.com/search?q=https://shuaixin.cc/">刘昕</a>主持。如果你有自己的部落格，欢迎一起来参加！</p>
 </blockquote>
-<p><img src="/images/post/wayang-kulit-kelantan.jpg" alt="吉兰丹皮影戏"><br>这是吉兰丹皮影戏，由爪哇人传入吉兰丹，是满者伯夷帝国扩展版图的结果。</p>
+<p><img src="/images/post/wayang-kulit-kelantan.webp" alt="吉兰丹皮影戏"><br>这是吉兰丹皮影戏，由爪哇人传入吉兰丹，是满者伯夷帝国扩展版图的结果。</p>
 <h1 id="Wes-Mangan"><a href="#Wes-Mangan" class="headerlink" title="Wes Mangan?"></a>Wes Mangan?</h1><p>说起 Java，大部分人都会想到程序语言，或者是 Minecraft。但在世界的另一端，在硅谷的背面，<strong>爪哇语（Basa Jawa&#x2F;Javanese）</strong> 是印尼一门超过 8000 万人使用的语言哦！</p>
 <p>爪哇语主要由爪哇人使用。虽然我居住在马来西亚，但身边不少马来朋友都是爪哇裔后代，便多多少少接触到爪哇文化了。<br>Wes mangan，在爪哇语中是呷饱没的意思，恭喜你学会了你的第一句爪哇话啦~</p>
 <h3 id="灭绝危机"><a href="#灭绝危机" class="headerlink" title="灭绝危机"></a>灭绝危机</h3><p>虽然爪哇语拥有 8000 万使用者，但它<strong>不是任何国家的官方语言</strong>！这是为什么呢？<br>在 1945 年印尼独立运动之时，开国总统苏加诺担下了要统一全国的重任。统一的第一步，就是要统一语言。</p>
@@ -395,7 +395,7 @@
 <h1 id="Java-的音乐"><a href="#Java-的音乐" class="headerlink" title="Java 的音乐"></a>Java 的音乐</h1><p>甘美兰（Gamelan，意为合奏）是爪哇人的传统乐器，也是印尼历史最悠久的乐器。甘美兰的音调和西方乐器完全不同，并没有统一的标准音调，因此<strong>世界上没有任何两个音准相同的甘美兰</strong>。</p>
 <p>冷知识：德布西在 1889 年的巴黎博览会时，爪哇甘美兰给了他巨大的启发，在他的作品 <a target="_blank" rel="noopener" href="https://youtu.be/R-YcnPXY2yE">Estampes</a> 中的 Pagodes 乐章尤为明显。</p>
 <h3 id="那么-Java（程序语言）为什么会叫-Java-呢？"><a href="#那么-Java（程序语言）为什么会叫-Java-呢？" class="headerlink" title="那么 Java（程序语言）为什么会叫 Java 呢？"></a>那么 Java（程序语言）为什么会叫 Java 呢？</h3><p>起初，创始人原本想要把它命名为“Oak”，因为创始人门口正对着一颗橡树。然而，在准备商业化推广时，发现 Oak 这个名字早就被注册了，被迫改名。此时，又因为创作团队人们对一种来自爪哇岛上的咖啡情有独钟，便决定将之命名为 Java。</p>
-<h3 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h3><p>我不是爪哇人，如果有任何错误欢迎寄信到 <a href="mailto:&#x31;&#x40;&#121;&#117;&#122;&#104;&#x6f;&#117;&#x2e;&#109;&#x79;">1@yuzhou.my</a> 指正:)。由于想写的冷知识太多，所以我把一些和标题没有什么关系的话题都写在了冷知识里面，希望这样子读起来不会太乱。</p>
+<h3 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h3><p>我不是爪哇人，如果有任何错误欢迎寄信到 <a href="mailto:&#x31;&#x40;&#x79;&#117;&#x7a;&#104;&#x6f;&#x75;&#46;&#x6d;&#121;">1@yuzhou.my</a> 指正:)。由于想写的冷知识太多，所以我把一些和标题没有什么关系的话题都写在了冷知识里面，希望这样子读起来不会太乱。</p>
 <p>last 冷知识：大家耳熟能详的猫屎咖啡（麝香猫咖啡）也是从爪哇岛上来的哦~</p>
 
     </div>
@@ -409,7 +409,7 @@
         
         <span class="tag">
             
-            <a href="/tags/Indonesian" style=color:#00bcd4>
+            <a href="/tags/Indonesian" style=color:#00a596>
                 Indonesian
             </a>
         </span>
@@ -603,6 +603,11 @@
             var showPost = index >= start && index < end;
             post.style.display = showPost ? '' : 'none';
             applyLangContent(post, lang, 'block');
+            post.querySelectorAll('video').forEach(function (video) {
+                var variant = video.closest('[data-lang-content]');
+                var isVisible = showPost && variant && variant.getAttribute('data-lang-content') === lang;
+                video.preload = isVisible ? 'metadata' : 'none';
+            });
         });
     }
 

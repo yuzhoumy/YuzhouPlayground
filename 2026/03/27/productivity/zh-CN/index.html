@@ -383,16 +383,16 @@
 <li>我是想把要做的东西写下来，这样我就不会忘记。</li>
 <li>我想要把自己一天里所有做过的事情记录下来（算是一种特殊癖好吧？），这样子以后回看会很有成就感。</li>
 </ol>
-<p><img src="/images/post/notebook.jpg" alt="Notebook"></p>
+<p><img src="/images/post/notebook.webp" alt="Notebook"></p>
 <p>然而，我几乎都是断断续续地记录，坚持不了几天。我会连续一两天做 To-do list，但隔几天又不写了，然后等待下次让我打开笔记本的契机。<br>今年，我也开了一本新的笔记本，但只用了一点点。因为在大约两周前，一个 Google 产品，打开了我的新世界……</p>
 <h3 id="Google-Calendar"><a href="#Google-Calendar" class="headerlink" title="Google Calendar"></a>Google Calendar</h3><p>当我第一次打开 Google Calendar 的时候，内心 OS：这不是我梦寐以求的排程表吗！<br>所有补习时间、朋友聚会、假期，只需要养成每天早上打开 Google Calendar 的习惯就不怕忘记！比起我那潦草又凌乱的笔记本，实在是整齐太多了！</p>
-<p><img src="/images/post/google-calendar.png" alt="Google Calendar"></p>
+<p><img src="/images/post/google-calendar.webp" alt="Google Calendar"></p>
 <p>OK，现在“健忘症”的问题解决了，但真正的大魔王“拖延症”仍然死死地捆绑着我……</p>
 <hr>
 <h2 id="和朋友一起学习"><a href="#和朋友一起学习" class="headerlink" title="和朋友一起学习"></a>和朋友一起学习</h2><p>这是一个好方法！我通常会去图书馆，虽然在外面的干扰要略高于自己安静的房间，但与朋友互相监督可以大大增加专注力。</p>
 <p>举一个例子好了：在家里学习的时候，我常常只是打开手机看一下讯息，然后就进入短视频的世界 doomscroll 到不知天地为何物了。<br>但和朋友一起的话，他给我使一个眼神，我就可以意识到自己的意识正在被劫持，并赶紧关掉手机。</p>
 <p>不仅如此，图书馆的氛围会降低我的启动困难。大家都在学习，冷气也开到位了，不可能不被这么赞的环境带动吧？自然而然就会翻开书本啦~</p>
-<p><img src="/images/post/Activation-Energy.jpg" alt="Activation Energy"></p>
+<p><img src="/images/post/Activation-Energy.webp" alt="Activation Energy"></p>
 
     </div>
 
@@ -405,7 +405,7 @@
         
         <span class="tag">
             
-            <a href="/tags/Procrastination" style=color:#00a596>
+            <a href="/tags/Procrastination" style=color:#ffa2c4>
                 Procrastination
             </a>
         </span>
@@ -419,7 +419,7 @@
         
         <span class="tag">
             
-            <a href="/tags/Productivity" style=color:#00a596>
+            <a href="/tags/Productivity" style=color:#ffa2c4>
                 Productivity
             </a>
         </span>
@@ -613,6 +613,11 @@
             var showPost = index >= start && index < end;
             post.style.display = showPost ? '' : 'none';
             applyLangContent(post, lang, 'block');
+            post.querySelectorAll('video').forEach(function (video) {
+                var variant = video.closest('[data-lang-content]');
+                var isVisible = showPost && variant && variant.getAttribute('data-lang-content') === lang;
+                video.preload = isVisible ? 'metadata' : 'none';
+            });
         });
     }
 
