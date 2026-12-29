@@ -1,8 +1,8 @@
 <%
     var homeBackgrounds = home_background_images('home-background');
     var mobileHomeBackgrounds = home_background_images('home-background-mobile');
-    var desktopBackground = homeBackgrounds.length ? homeBackgrounds[0] : '';
-    var mobileBackground = mobileHomeBackgrounds.length ? mobileHomeBackgrounds[0] : desktopBackground;
+    var desktopBackground = homeBackgrounds.length ? homeBackgrounds[Math.floor(Math.random() * homeBackgrounds.length)] : '';
+    var mobileBackground = mobileHomeBackgrounds.length ? mobileHomeBackgrounds[Math.floor(Math.random() * mobileHomeBackgrounds.length)] : desktopBackground;
 %>
 <div id="home-head"<% if(desktopBackground){ %> style="background-image:url('<%- desktopBackground %>');--mobile-home-background:url('<%- mobileBackground %>')"<% } %>>
     <script>
