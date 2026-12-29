@@ -9,7 +9,7 @@ tags:
 
 > 這是我的[「BlogBlog 同樂會 - 2026 年 7 月 」](https://blogblog.club/party/) 的投稿文章。本月主題是[「有趣的小知識或冷門概念」](https://shuaixin.cc/Fun-Fact/)，由[劉昕](https://shuaixin.cc/)主持。如果你有自己的部落格，歡迎一起來參加！
 
-![吉蘭丹皮影戲](/images/post/wayang-kulit-kelantan.jpg)
+![吉蘭丹皮影戲](/images/post/wayang-kulit-kelantan.webp)
 這是吉蘭丹皮影戲，由爪哇人傳入馬來半島，是滿者伯夷帝國擴張版圖的結果。
 
 # Wes Mangan?
@@ -24,7 +24,7 @@ Wes mangan，在爪哇語中是呷飽沒的意思，恭喜你學會了你的第�
 雖然爪哇語擁有8000萬使用者，但它**不是任何國家的官方語言**！這是爲什麽呢？
 在1945年印尼獨立運動之時，開國總統蘇加諾擔下了要統一全國的重任。統一的第一步，就是要統一語言。
 
-![印尼的地圖](/images/post/indonesia-map.png)
+![印尼的地圖](/images/post/indonesia-map.webp)
 
 但是印尼，可是擁有17000個島嶼，700種語言，1945年就有7400萬人口的超複雜國家。如果選用接近一半人口使用的語言——爪哇語，那麽非爪哇族的人肯定會超不爽，憑什麽少數要服從多數？爲了防止種族衝突，蘇加諾做出了驚人的決定——使用當時僅有超少人用的語言——廖内馬來語設爲國語。由於對所有人來説都是外語，反而達成了公平。從此，爪哇語就失去官方地位了……
 
@@ -40,12 +40,12 @@ Wes mangan，在爪哇語中是呷飽沒的意思，恭喜你學會了你的第�
 
 除了可以用拉丁字書寫之外，爪哇語也有自己獨特又優美的文字！它叫做Aksara Jawa或Hanacaraka
 
-![爪哇文字](/images/post/javanese-font.jpg)
+![爪哇文字](/images/post/javanese-font.webp)
 
 世界上絕大多數文字的字母表，比如拉丁字的A, B, C, D...... 都沒有任何連貫的意義。
 有趣的是，爪哇語的20個核心字母竟然可以組成一首**五言絕句**！
 
-![hanacaraka](/images/post/hanacaraka.jpg)
+![hanacaraka](/images/post/hanacaraka.webp)
 
 《Hanacaraka》是一首悲壯的史詩，普遍上認爲與[阿吉 · 薩卡的傳奇有關](https://id.wikipedia.org/wiki/Aksara_Jawa#Pengurutan)。
 

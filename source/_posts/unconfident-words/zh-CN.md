@@ -8,7 +8,7 @@ tags:
     - Thoughts
 ---
 
-![Modal Words](/images/post/modal-words.jpg)  
+![Modal Words](/images/post/modal-words.webp)  
 <small style="color: grey;">KSSM英文课本，79页</small>
 
 我发现我在说话时，常常会下意识地否定自己的观点，并加上一些“不自信词语”，就好像为自己的言论加上免责声明一样：

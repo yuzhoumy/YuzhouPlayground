@@ -16,7 +16,7 @@ tags:
 
 点开下面的视频听听看吧！
 
-<video width="100%" height="300" src="/images/post/wau-bulan-lyrics.mp4" controls></video>
+<video loading="lazy" width="100%" height="300" src="/images/post/wau-bulan-lyrics.mp4" controls></video>
 [来源](https://youtu.be/oss94uDVtvU)
 
 我原本想用 Claude 帮我翻译，但 Claude 由于歌词版权原因拒绝了我，所以这一段是用 Gemini 翻的。我个人觉得不够满意啦，因为这样逐字逐句翻译没有办法带出原文的意境和深层含义。但无可奈何，我的中文水平不尽人意，只能让AI来帮忙。
@@ -62,7 +62,7 @@ Adat resam yang teguh berdiri
 
 这种合唱表演叫做 Dikir Barat ，通常表演者会盘腿坐在地上拍手唱歌。但其实 Dikir Barat 并非源自吉兰丹，而是泰国南部的北大年。后来传入吉兰丹之后，由于北大年坐落于吉兰丹以西，所以得名 Dikir Barat（Barat是西的意思）。
 
-<video width="100%" height="300" src="/images/post/smk-seafield-wau-bulan.mp4" controls></video>
+<video loading="lazy" width="100%" height="300" src="/images/post/smk-seafield-wau-bulan.mp4" controls></video>
 [来源](https://youtu.be/Qn5Vtb5S5xI)
 
 # Tarian Cik Siti Wau Bulan

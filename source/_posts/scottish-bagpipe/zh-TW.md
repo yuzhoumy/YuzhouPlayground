@@ -9,7 +9,7 @@ tags:
 
 覺得自己精神萎靡不振嗎？且聽我推坑給你的 **蘇格蘭風笛**！
 
-![Kenneth McKay](/images/post/kenneth-mckay.jpg)  
+![Kenneth McKay](/images/post/kenneth-mckay.webp)  
 <small style="color: grey;">勇敢的蘇格蘭高地士兵，Kenneth McKay。滑鐵盧戰役期間，McKay在法軍騎兵襲擊下，英勇地走到方陣外吹奏風笛以鼓舞士氣的情景。<a href="https://www.reddit.com/r/BattlePaintings/s/JOHFpCZJUE">關於這張照片的Reddit貼文</a></small>
 
 這是一個音色霸氣的樂器！既然都被拿來當蘇格蘭的軍鼓樂器了，其振興士氣的能力毋庸置疑。  
@@ -33,7 +33,7 @@ tags:
 <iframe width="100%" height="300" src="https://www.youtube.com/embed/KUIOtA8LPec?si=ZJHEag2e52qG9Usx" frameborder="0" allowfullscreen></iframe>
 
 當Bass音B♭響起時，整個緊迫感就上來了。并且，這個音會持續到結尾，我認爲這是蘇格蘭風笛“消除雜念”以鼓舞士氣的關鍵。有點類似那種 [播放單一頻率音頻的ASMR影片](https://www.youtube.com/watch?v=FwDfZDpP5Jc)，能讓人腦袋放空，我想是同一個原理吧。  
-![Hielan Laddie](/images/post/hielan-laddie-1.png)
+![Hielan Laddie](/images/post/hielan-laddie-1.webp)
 
 另外，也有加上管樂和弦的版本（我就是拿這個來當鬧鐘的）：
 
@@ -44,11 +44,11 @@ tags:
 
 前半段的**主和弦**和**屬和弦**似乎在告訴你：  
 `無論你現在是什麽狀態，請振作起來！`  
-![Hielan Laddie](/images/post/hielan-laddie-2.png)
+![Hielan Laddie](/images/post/hielan-laddie-2.webp)
 
 後半段的**屬和弦**的，再加上有點往下走的旋律，好像在説：  
 `親愛的，你本來就該這樣！振作起來！`  
-![Hielan Laddie](/images/post/hielan-laddie-3.png)
+![Hielan Laddie](/images/post/hielan-laddie-3.webp)
 
 哦，如果Wiwi看到我的賞析，希望你不要生氣…… 我已經兩年沒碰過樂理了。
 

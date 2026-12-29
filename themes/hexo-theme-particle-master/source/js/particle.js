@@ -38,24 +38,6 @@ window.addEventListener('load', updateHomeCardVisibility)
 document.addEventListener('DOMContentLoaded', updateHomeCardVisibility)
 updateHomeCardVisibility()
 
-document.addEventListener("click", function (event) {
-    var button = event.target.closest(".video-load[data-video-src]")
-    if (!button || button.dataset.loading === "true") return
-
-    button.dataset.loading = "true"
-    var video = document.createElement("video")
-    video.controls = true
-    video.playsInline = true
-    video.preload = "metadata"
-    video.style.width = "100%"
-    video.style.height = "300px"
-    var poster = button.querySelector("img")
-    if (poster) video.poster = poster.currentSrc || poster.src
-    video.src = button.dataset.videoSrc
-    button.replaceWith(video)
-    var playPromise = video.play()
-    if (playPromise && playPromise.catch) playPromise.catch(function () {})
-})
 
 var preBlocks = document.querySelectorAll("pre")
 if (preBlocks.length) {

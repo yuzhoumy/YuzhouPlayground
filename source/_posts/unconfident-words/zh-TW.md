@@ -8,7 +8,7 @@ tags:
     - Language
 ---
 
-![Modal Words](/images/post/modal-words.jpg)  
+![Modal Words](/images/post/modal-words.webp)  
 <small style="color: grey;">KSSM英文課本，79頁</small>
 
 我發現我在説話時，常常會下意識地否認自己的觀點，並加上一些“不自信詞語”，就好像爲自己的言論加上免責聲明一樣：

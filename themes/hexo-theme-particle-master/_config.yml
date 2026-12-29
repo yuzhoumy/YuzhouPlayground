@@ -17,15 +17,15 @@ head_block_enable: true
 # Use image as background ==> home_background: "background-image:url('../home.jpg')"
 # Use a color as background ==> home_background: "background: balck"
 home_background: 
-  - "background-image:url('images/background/mononoke.jpg')"
+  - "background-image:url('images/background/mononoke.webp')"
 
 home_background_mobile: 
-  - "background-image:url('images/background/mononoke.jpg')"
-  - "background-image:url('images/background/cuteboy.jpg')"
-  - "background-image:url('images/background/protrait-1.jpg')"
-  - "background-image:url('images/background/protrait-2.jpg')"
-  - "background-image:url('images/background/protrait-3.jpg')"
-  - "background-image:url('images/background/protrait-4.jpg')"
+  - "background-image:url('images/background/mononoke.webp')"
+  - "background-image:url('images/background/cuteboy.webp')"
+  - "background-image:url('images/background/protrait-1.webp')"
+  - "background-image:url('images/background/protrait-2.webp')"
+  - "background-image:url('images/background/protrait-3.webp')"
+  - "background-image:url('images/background/protrait-4.webp')"
 
 # Particle theme icon is adopts the ant design vue icons
 # Linkï¼šhttps://www.antdv.com/components/icon-cn/

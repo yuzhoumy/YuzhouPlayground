@@ -6,7 +6,7 @@ tags: [Happiness]
 author: Yuzhou
 ---
 
-![Ali Muthu & Ah Hock](/images/post/alimuthuahock.jpg)  
+![Ali Muthu & Ah Hock](/images/post/alimuthuahock.webp)  
 <small style="color: grey;">Ali, Muthu & Ah Hock, Dang Wangi店</small>
 
 我今年17歲，是高中生，不知從何時開始，我便幾乎完全地將自己沉浸在學業之中，不再思考自己的未來了。  

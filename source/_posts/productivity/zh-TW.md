@@ -27,7 +27,7 @@ tags: [Procrastination, Self, Productivity]
 1. 我是想把要做的東西寫下來，這樣我就不會忘記。  
 2. 我想要把自己一天裏所有做過的事情記錄下來（算是一種特殊癖好吧？），這樣子以後回看會很有成就感。
 
-![Notebook](/images/post/notebook.jpg)
+![Notebook](/images/post/notebook.webp)
 
 然而，我幾乎都是斷斷續續地記錄，堅持不了幾天。我會連續一兩天做 To-do list，但隔幾天又不寫了，然後等待下次讓我打開筆記本的契機。  
 今年，我也開了一本新的筆記本，但只用了一點點。因爲在大約兩周前，一個 Google 產品，打開了我的新世界……
@@ -37,7 +37,7 @@ tags: [Procrastination, Self, Productivity]
 當我第一次打開 Google Calendar 的時候，内心 OS：這不是我夢寐以求的排程表嗎！  
 所有補習時間、朋友聚會、假期，只需要養成每天早上打開 Google Calendar 的習慣就不怕忘記！比起我那潦草又凌亂的筆記本，實在是整齊太多了！
 
-![Google Calendar](/images/post/google-calendar.png)
+![Google Calendar](/images/post/google-calendar.webp)
 
 OK，現在“健忘症”的問題解決了，但真正的大魔王“拖延症”仍然死死地捆綁著我……
 
@@ -52,4 +52,4 @@ OK，現在“健忘症”的問題解決了，但真正的大魔王“拖延症
 
 不僅如此，圖書館的氛圍會降低我的啓動困難。大家都在學習，冷氣也開到位了，不可能不被這麽讚的環境帶動吧？自然而然就會翻開書本啦~
 
-![Activation Energy](/images/post/Activation-Energy.jpg)
+![Activation Energy](/images/post/Activation-Energy.webp)
