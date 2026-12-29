@@ -877,6 +877,20 @@ a {
   min-height: 36px;
   justify-content: center;
   border: 0;
+  background: menu-default-background;
+  color: menu-default-font;
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#menu .phone-menu .items .mobile-language-options .global-language-trigger:hover,
+#menu .phone-menu .items .mobile-language-options .global-language-trigger:focus,
+#menu .phone-menu .items .mobile-language-options .global-language-trigger:focus-visible,
+#menu .phone-menu .items .mobile-language-options .global-language-trigger:active {
+  background: menu-default-background;
+  color: menu-default-font;
+  outline: none;
+  box-shadow: none;
 }
 #menu .phone-menu .items .mobile-language-options .global-language-dropdown {
   width: 80%;
@@ -908,9 +922,6 @@ a {
 }
 #menu .phone-menu .items .mobile-language-options .global-language-dropdown .global-language-option:hover {
   background: rgba(0,0,0,0.06);
-}
-#menu .phone-menu .items .mobile-language-options.is-open .global-language-trigger {
-  background: menu-default-background;
 }
 #menu .phone-menu .items .mobile-language-options.is-open .global-language-dropdown {
   display: flex;
@@ -945,12 +956,19 @@ a {
   background: transparent !important;
   border-color: rgba(255,255,255,0.32) !important;
 }
-.menu-color .mobile-language-options .global-language-trigger {
-  background: menu-default-background !important;
+.menu-color .mobile-language-options .global-language-trigger,
+.menu-color .mobile-language-options .global-language-trigger:hover,
+.menu-color .mobile-language-options .global-language-trigger:focus,
+.menu-color .mobile-language-options .global-language-trigger:focus-visible,
+.menu-color .mobile-language-options .global-language-trigger:active {
+  color: menu-index-font !important;
+  background: menu-index-background !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 .menu-color .global-language-menu .global-language-dropdown,
 .menu-color .mobile-language-options .global-language-dropdown {
-  background: rgba(0,0,0,0.72) !important;
+  background: menu-index-background !important;
   border: 1px solid rgba(255,255,255,0.24) !important;
   box-shadow: 0 12px 30px rgba(0,0,0,0.18) !important;
   -webkit-backdrop-filter: none !important;
@@ -1457,6 +1475,11 @@ footer .footer-icon {
   }
   footer .footer-wrap {
     width: 100%;
+  }
+}
+@media (max-width: 900px) {
+  #home-head {
+    background-image: var(--mobile-home-background) !important;
   }
 }
 ::-webkit-scrollbar {
