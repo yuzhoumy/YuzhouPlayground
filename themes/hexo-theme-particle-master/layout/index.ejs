@@ -1,11 +1,20 @@
 <%
     var homeBackgrounds = home_background_images('home-background');
     var mobileHomeBackgrounds = home_background_images('home-background-mobile');
-    var desktopBackground = homeBackgrounds.length ? homeBackgrounds[Math.floor(Math.random() * homeBackgrounds.length)] : '';
-    var mobileBackground = mobileHomeBackgrounds.length ? mobileHomeBackgrounds[Math.floor(Math.random() * mobileHomeBackgrounds.length)] : desktopBackground;
 %>
-<div id="home-head"<% if(desktopBackground){ %> style="background-image:url('<%- desktopBackground %>');--mobile-home-background:url('<%- mobileBackground %>')"<% } %>>
+<div id="home-head" data-desktop-backgrounds="<%- JSON.stringify(homeBackgrounds).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') %>" data-mobile-backgrounds="<%- JSON.stringify(mobileHomeBackgrounds).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') %>">
     <script>
+        (function (head) {
+            var desktop = JSON.parse(head.getAttribute('data-desktop-backgrounds') || '[]');
+            var mobile = JSON.parse(head.getAttribute('data-mobile-backgrounds') || '[]');
+            var choose = function (items) { return items.length ? items[Math.floor(Math.random() * items.length)] : ''; };
+            var applyBackground = function () {
+                var image = choose(window.matchMedia('(max-width: 900px)').matches && mobile.length ? mobile : desktop);
+                if (!image) return;
+                head.style.backgroundImage = "url('" + image.replace(/[\\'()]/g, '\\$&') + "')";
+            };
+            applyBackground();
+        })(document.currentScript.parentElement);
         var menu = document.getElementById("menu")
         menu.className += " menu-color"
     </script>
