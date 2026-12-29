@@ -1477,11 +1477,6 @@ footer .footer-icon {
     width: 100%;
   }
 }
-@media (max-width: 900px) {
-  #home-head {
-    background-image: var(--mobile-home-background) !important;
-  }
-}
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
