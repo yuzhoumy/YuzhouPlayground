@@ -39,7 +39,7 @@ author: Yuzhou
 | 双威城 | Bandar Sunway | 5张 | 1张 |
 | 巴生港邮轮码头 | Port Klang Cruise Terminal | 3张 | 2张 |
 | 谷中城（吉隆坡） | Mid Valley (Kuala Lumpur) | 1张 | |
-| 国家银行博物馆及艺术坊 | Muzium dan Galeri Seni Bank Negara Malaysia | 3张 | 1张 |
+| 国家银行博物馆及艺术坊 | Muzium dan Galeri Seni Bank Negara Malaysia | 2张 | 1张 |
 | 艺达园城市公园 | Adda Heights Town Park | 7张 | 4张 |
 | 石文丁渔美村 | Kampung Segenting | 3张 | 1张 |
 | 梳邦再也世纪学院 | SEGi College Subang Jaya | 1张 | |
