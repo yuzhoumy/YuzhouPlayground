@@ -27,7 +27,7 @@ Nota:
 - Tiga gambar bukan pemandangan: dua gambar makanan dan satu gambar dahan serta daun pokok. Gambar-gambar itu tidak dimasukkan dalam senarai di bawah.
 
 
-| Lokasi | Landskap | Potret |
+| Tempat | Melintang | Menegak |
 | --- | --- | --- |
 | Perpustakaan Kuala Lumpur | 1 keping |  |
 | Bangunan Sultan Abdul Samad | 2 keping | 1 keping |
