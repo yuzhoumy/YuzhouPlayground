@@ -4,11 +4,8 @@
     <div id="home-posts">
 <div class="friends-page">
     <div class="friends-hero">
-        <p class="friends-kicker" data-i18n="friends.kicker">Friends</p>
         <h1 data-i18n="friends.pageTitle"><%= page.title %></h1>
-        <% if (page.description) { %>
-        <p class="friends-description" data-i18n="friends.pageDescription"><%= page.description %></p>
-        <% } %>
+        <p class="friends-description"><a href="<%- rootlink %>about" data-i18n="friends.contact">Contact me</a> <span data-i18n="friends.contactSuffix">if you want to be added as friends.</span></p>
     </div>
     <% if (page.content && page.content.trim()) { %>
     <div class="friends-copy content" v-pre>
