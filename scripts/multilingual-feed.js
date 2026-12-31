@@ -13,6 +13,7 @@ const DEFAULT_FEED = { path: 'rss.xml', title: "Yuzhou's Playground" };
 const EMPTY_FEED_DATE = new Date('2026-03-10T00:00:00.000Z');
 const FALLBACK_LANGS = ['en', 'zh-TW', 'zh-CN', 'my'];
 const LANG_PATTERN = /^[a-z]{2}(?:-[A-Z]{2})?$/;
+const DEFAULT_ITEM_IMAGE = '/images/blog-background.png';
 
 function stripExtension(path) {
   return path.replace(/\.[^/.]+$/, '');
@@ -104,11 +105,36 @@ function itemDescription(post, feedConfig) {
   return '';
 }
 
-function itemContent(post, feedConfig) {
-  if (feedConfig.content && post.content) {
-    return post.content.replace(/[\x00-\x1F\x7F]/g, '');
-  }
-  return '';
+function itemContent(hexo, post, feedConfig) {
+  if (!feedConfig.content || !post.content) return '';
+
+  const content = post.content.replace(/[\x00-\x1F\x7F]/g, '');
+  if (firstPostImage(post)) return content;
+
+  const imageUrl = itemImageUrl(hexo, post)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return `<p><img src="${imageUrl}" alt=""></p>${content}`;
+}
+
+function firstPostImage(post) {
+  // Prefer the first image in the rendered post body, preserving the author's
+  // intended order. Markdown is checked as a fallback for pre-rendered data.
+  const html = String(post.content || '');
+  const htmlMatch = html.match(/<img\b[^>]*?\bsrc\s*=\s*(["'])(.*?)\1/i) ||
+    html.match(/<img\b[^>]*?\bsrc\s*=\s*([^\s>]+)/i);
+  if (htmlMatch) return htmlMatch[2] || htmlMatch[1];
+
+  const markdown = String(post.raw || '');
+  const markdownMatch = markdown.match(/!\[[^\]]*\]\(\s*<?([^\s)>]+)>?/);
+  return markdownMatch ? markdownMatch[1] : '';
+}
+
+function itemImageUrl(hexo, post) {
+  const image = firstPostImage(post) || post.image || DEFAULT_ITEM_IMAGE;
+  return full_url_for.call(hexo, image);
 }
 
 function itemCategories(post) {
@@ -164,8 +190,8 @@ function rssItem(hexo, post, feedConfig, meta) {
     description: itemDescription(post, feedConfig),
     pubDate: post.date.toDate(),
     authors: [meta.author],
-    content: { encoded: itemContent(post, feedConfig) },
-    enclosures: post.image && [{ url: full_url_for.call(hexo, post.image) }],
+    content: { encoded: itemContent(hexo, post, feedConfig) },
+    enclosures: [{ url: itemImageUrl(hexo, post) }],
     categories: itemCategories(post)
   };
 }
