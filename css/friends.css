@@ -8,6 +8,7 @@
   margin-bottom: 32px;
   margin: 0 auto;
   width: 80%;
+  text-align: center;
 }
 .friends-page .friends-kicker {
   display: inline-block;
@@ -27,7 +28,7 @@
 }
 .friends-page .friends-description {
   max-width: 720px;
-  margin: 16px 0 0;
+  margin: 16px 0 48px;
   font-size: 17px;
   line-height: 1.8;
   color: #4f6470;
@@ -37,15 +38,18 @@
 }
 .friends-page .friends-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
 }
 .friends-page .friend-card {
   display: flex;
-  flex-direction: column;
-  min-height: 100%;
+  flex-direction: row;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
-  border-radius: 26px;
+  border-radius: 20px;
   text-decoration: none;
   background: linear-gradient(160deg, rgba(255,255,255,0.92), rgba(231,246,255,0.92));
   box-shadow: 0 18px 45px rgba(42,88,116,0.14);
@@ -59,6 +63,8 @@
 }
 .friends-page .friend-card-image-wrap {
   position: relative;
+  flex: 0 0 38%;
+  min-width: 0;
   aspect-ratio: 1/1;
   overflow: hidden;
   background: linear-gradient(135deg, rgba(139,209,233,0.45), rgba(252,238,211,0.65));
@@ -73,18 +79,23 @@
   transform: scale(1.05);
 }
 .friends-page .friend-card-body {
-  padding: 18px 18px 20px;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 12px 16px;
 }
 .friends-page .friend-card-body h2 {
   margin: 0;
   color: #1d3d4d;
-  font-size: 19px;
+  font-size: 16px;
 }
 .friends-page .friend-card-body p {
   margin: 8px 0 0;
   color: #537080;
   line-height: 1.6;
-  font-size: 14px;
+  font-size: 13px;
 }
 .friends-page .friends-empty {
   padding: 24px;
@@ -104,12 +115,35 @@
     padding: 14px;
   }
 }
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 600px) {
   .friends-page {
     padding-left: 16px;
     padding-right: 16px;
   }
   .friends-page .friends-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .friends-page .friend-card-body {
+    padding: 14px 16px;
+  }
+  .friends-page .friend-card-body h2 {
+    font-size: 16px;
+  }
+  .friends-page .friend-card-body p {
+    font-size: 13px;
+  }
+}
+@media screen and (min-width: 1100px) {
+  .friends-page .friends-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media screen and (max-width: 380px) {
+  .friends-page .friend-card-image-wrap {
+    flex-basis: 34%;
+  }
+  .friends-page .friend-card-body {
+    padding: 12px;
   }
 }
