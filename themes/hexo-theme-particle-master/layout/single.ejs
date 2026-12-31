@@ -71,6 +71,24 @@ var rootlink = config.root;
         <div id="gitalk-container"></div>
     </div>
 
+    <% var postNavigation = post_navigation(page); %>
+    <% if(postNavigation.previous || postNavigation.next){ %>
+    <nav class="post-navigation" aria-label="Post navigation">
+        <% if(postNavigation.next){ %>
+        <a class="post-navigation-button next" href="<%- postNavigation.next.url %>">
+            <span class="post-navigation-direction"><span class="post-navigation-arrow left" aria-hidden="true"></span><span data-i18n="ui.next">Next</span></span>
+            <span class="post-navigation-title"><%- postNavigation.next.title %></span>
+        </a>
+        <% } %>
+        <% if(postNavigation.previous){ %>
+        <a class="post-navigation-button previous" href="<%- postNavigation.previous.url %>">
+            <span class="post-navigation-direction"><span data-i18n="ui.previous">Previous</span><span class="post-navigation-arrow right" aria-hidden="true"></span></span>
+            <span class="post-navigation-title"><%- postNavigation.previous.title %></span>
+        </a>
+        <% } %>
+    </nav>
+    <% } %>
+
 </div>
     </div>
 </div>

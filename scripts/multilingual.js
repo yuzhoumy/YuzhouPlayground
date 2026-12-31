@@ -364,6 +364,42 @@ function primaryPostFor(hexo, post) {
 hexo.extend.helper.register('primary_post_variant', function primaryPostVariant(post) {
   return primaryPostFor(hexo, post);
 });
+hexo.extend.helper.register('post_navigation', function postNavigation(post) {
+  const source = parseLangSource(post && post.source);
+  if (!source || source.type !== 'post') return { previous: null, next: null };
+
+  const groups = [];
+  const seen = new Set();
+  itemArray(hexo.model('Post')).forEach(item => {
+    const itemSource = parseLangSource(item && item.source);
+    if (!itemSource || itemSource.type !== 'post' || itemSource.collection !== '_posts' || seen.has(itemSource.key)) return;
+    seen.add(itemSource.key);
+    groups.push({ key: itemSource.key, entries: groupForPost(hexo, itemSource), date: item.date });
+  });
+  groups.sort((a, b) => b.date - a.date);
+
+  const currentIndex = groups.findIndex(group => group.key === source.key);
+  if (currentIndex === -1) return { previous: null, next: null };
+
+  const linkFor = step => {
+    for (let index = currentIndex + step; index >= 0 && index < groups.length; index += step) {
+      const group = groups[index];
+      const entry = group.entries.find(candidate => candidate.source.lang === source.lang);
+      if (entry) {
+        return {
+          url: url_for.call(this, languageUrlFor(entry.item, entry.source)),
+          title: entry.item.title
+        };
+      }
+    }
+    return null;
+  };
+
+  return {
+    previous: linkFor(1),
+    next: linkFor(-1)
+  };
+});
 hexo.extend.helper.register('gitalk_post_id', function gitalkPostId(post) {
   const primaryPost = primaryPostFor(hexo, post);
   const id = url_for.call(this, primaryPost.path);

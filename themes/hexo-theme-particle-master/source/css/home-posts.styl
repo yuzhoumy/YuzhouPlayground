@@ -125,6 +125,63 @@
                 right -7px
                 box-shadow -2px -2px 10px 0px go-post-shadow-hover
 
+        .post-navigation
+            display flex
+            justify-content space-between
+            gap 18px
+            margin 36px 0 10px
+
+            .post-navigation-button
+                display flex
+                flex 0 1 calc(50% - 9px)
+                min-width 0
+                flex-direction column
+                gap 6px
+                padding 12px 18px
+                background go-post
+                color white
+                border-radius 20px 0
+                box-shadow 2px 2px 10px 0px go-post-shadow
+                transition all 0.2s ease-out
+
+                &:hover
+                    transform translate(-2px, -2px)
+                    box-shadow -2px -2px 10px 0px go-post-shadow-hover
+
+                &.previous
+                    text-align right
+                    margin-left auto
+
+                    .post-navigation-direction
+                        align-self flex-end
+
+            .post-navigation-direction
+                display inline-flex
+                align-items center
+                gap 8px
+                font-size 14px
+                font-weight bold
+
+            .post-navigation-arrow
+                display inline-block
+                width 8px
+                height 8px
+                border-bottom 2px solid currentColor
+                border-right 2px solid currentColor
+
+                &.left
+                    transform rotate(135deg)
+
+                &.right
+                    transform rotate(-45deg)
+
+            .post-navigation-title
+                overflow hidden
+                font-size 12px
+                font-weight normal
+                text-overflow ellipsis
+                white-space nowrap
+
     .page-current
         display flex
         width 100%
