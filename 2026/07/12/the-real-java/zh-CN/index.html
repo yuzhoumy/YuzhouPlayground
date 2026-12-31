@@ -39,6 +39,8 @@
                 'footer.icp': '备案号',
                 'card.friendLink': 'About me',
                 'ui.readMore': 'Read More',
+                'ui.next': 'Next',
+                'ui.previous': 'Previous',
                 'ui.loading': 'LOADING...',
                 'ui.cacheHint': 'Please enable caching if loading is too slow (enabled by default in browsers).',
                 'post.unsupportedTitle': 'This version is not available in your selected language.',
@@ -63,6 +65,8 @@
                 'footer.icp': '備案號',
                 'card.friendLink': '關於',
                 'ui.readMore': '\u95b1\u8b80\u66f4\u591a',
+                'ui.next': '\u4e0b\u4e00\u7bc7',
+                'ui.previous': '\u4e0a\u4e00\u7bc7',
                 'ui.loading': '\u8f09\u5165\u4e2d...',
                 'ui.cacheHint': '\u5982\u679c\u8f09\u5165\u592a\u6162\uff0c\u8acb\u555f\u7528\u700f\u89bd\u5668\u5feb\u53d6\u3002'
             },
@@ -85,6 +89,8 @@
                 'footer.icp': '备案号',
                 'card.friendLink': '关于',
                 'ui.readMore': '\u9605\u8bfb\u66f4\u591a',
+                'ui.next': '\u4e0b\u4e00\u7bc7',
+                'ui.previous': '\u4e0a\u4e00\u7bc7',
                 'ui.loading': '\u52a0\u8f7d\u4e2d...',
                 'ui.cacheHint': '\u5982\u679c\u52a0\u8f7d\u592a\u6162\uff0c\u8bf7\u542f\u7528\u6d4f\u89c8\u5668\u7f13\u5b58\u3002'
             },
@@ -107,6 +113,8 @@
                 'footer.icp': 'No. Pendaftaran',
                 'card.friendLink': 'Lebih tentang saya',
                 'ui.readMore': 'Baca Lagi',
+                'ui.next': 'Seterusnya',
+                'ui.previous': 'Sebelumnya',
                 'ui.loading': 'MEMUATKAN...',
                 'ui.cacheHint': 'Sila aktifkan cache jika laman dimuatkan terlalu perlahan.',
                 'post.unsupportedTitle': 'Versi ini tidak tersedia dalam bahasa pilihan anda.',
@@ -395,7 +403,7 @@
 <h1 id="Java-的音乐"><a href="#Java-的音乐" class="headerlink" title="Java 的音乐"></a>Java 的音乐</h1><p>甘美兰（Gamelan，意为合奏）是爪哇人的传统乐器，也是印尼历史最悠久的乐器。甘美兰的音调和西方乐器完全不同，并没有统一的标准音调，因此<strong>世界上没有任何两个音准相同的甘美兰</strong>。</p>
 <p>冷知识：德布西在 1889 年的巴黎博览会时，爪哇甘美兰给了他巨大的启发，在他的作品 <a target="_blank" rel="noopener" href="https://youtu.be/R-YcnPXY2yE">Estampes</a> 中的 Pagodes 乐章尤为明显。</p>
 <h3 id="那么-Java（程序语言）为什么会叫-Java-呢？"><a href="#那么-Java（程序语言）为什么会叫-Java-呢？" class="headerlink" title="那么 Java（程序语言）为什么会叫 Java 呢？"></a>那么 Java（程序语言）为什么会叫 Java 呢？</h3><p>起初，创始人原本想要把它命名为“Oak”，因为创始人门口正对着一颗橡树。然而，在准备商业化推广时，发现 Oak 这个名字早就被注册了，被迫改名。此时，又因为创作团队人们对一种来自爪哇岛上的咖啡情有独钟，便决定将之命名为 Java。</p>
-<h3 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h3><p>我不是爪哇人，如果有任何错误欢迎寄信到 <a href="mailto:&#x31;&#64;&#121;&#117;&#122;&#x68;&#x6f;&#117;&#46;&#x6d;&#x79;">1@yuzhou.my</a> 指正:)。由于想写的冷知识太多，所以我把一些和标题没有什么关系的话题都写在了冷知识里面，希望这样子读起来不会太乱。</p>
+<h3 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h3><p>我不是爪哇人，如果有任何错误欢迎寄信到 <a href="mailto:&#49;&#64;&#x79;&#x75;&#x7a;&#104;&#x6f;&#117;&#46;&#x6d;&#x79;">1@yuzhou.my</a> 指正:)。由于想写的冷知识太多，所以我把一些和标题没有什么关系的话题都写在了冷知识里面，希望这样子读起来不会太乱。</p>
 <p>last 冷知识：大家耳熟能详的猫屎咖啡（麝香猫咖啡）也是从爪哇岛上来的哦~</p>
 
     </div>
@@ -420,9 +428,28 @@
         <div id="gitalk-container"></div>
     </div>
 
+    
+    
+    <nav class="post-navigation" aria-label="Post navigation">
+        
+        <a class="post-navigation-button next" href="/2026/08/04/four-languages-blog/zh-CN/">
+            <span class="post-navigation-direction"><span class="post-navigation-arrow left" aria-hidden="true"></span><span data-i18n="ui.next">Next</span></span>
+            <span class="post-navigation-title">有三种语言的Blog</span>
+        </a>
+        
+        
+        <a class="post-navigation-button previous" href="/2026/04/25/childhood-happiness/zh-CN/">
+            <span class="post-navigation-direction"><span data-i18n="ui.previous">Previous</span><span class="post-navigation-arrow right" aria-hidden="true"></span></span>
+            <span class="post-navigation-title">小时候的快乐，纯粹是当时什么都不知道而已</span>
+        </a>
+        
+    </nav>
+    
+
 </div>
     </div>
 </div>
+
                      
 <footer id="footer">
     <div class="footer-wrap">
