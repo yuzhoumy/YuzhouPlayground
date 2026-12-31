@@ -11,7 +11,7 @@ permalink: about/
 `12/6/2009`
 `Gemini`
 `ENFP`
-`17`
+`18`
 `Boy`
 `Heterosexual`
 
