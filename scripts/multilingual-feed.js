@@ -105,18 +105,33 @@ function itemDescription(post, feedConfig) {
   return '';
 }
 
+function subscriptionFooter(hexo, lang) {
+  const messages = {
+    en: 'Thank you for subscribing to my RSS feed!<br>You can also subscribe to RSS feeds in other languages:',
+    'zh-TW': '感謝您訂閱我的 RSS！<br>您也可以訂閱其他語言的 RSS：',
+    'zh-CN': '感谢您订阅我的 RSS！<br>您也可以订阅其他语言的 RSS：',
+    my: 'Terima kasih kerana melanggan suapan RSS saya!<br>Anda juga boleh melanggan suapan RSS dalam bahasa lain:'
+  };
+  const links = FEEDS.map(feed => {
+    const href = full_url_for.call(hexo, feed.path);
+    return `<li><a href="${href}">${feed.title}</a></li>`;
+  }).join('');
+
+  return `<hr><p>${messages[lang] || messages.en}</p><ul>${links}</ul>`;
+}
+
 function itemContent(hexo, post, feedConfig) {
   if (!feedConfig.content || !post.content) return '';
 
   const content = post.content.replace(/[\x00-\x1F\x7F]/g, '');
-  if (firstPostImage(post)) return content;
+  if (firstPostImage(post)) return `${content}${subscriptionFooter(hexo, feedConfig.lang)}`;
 
   const imageUrl = itemImageUrl(hexo, post)
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
-  return `<p><img src="${imageUrl}" alt=""></p>${content}`;
+  return `<p><img src="${imageUrl}" alt=""></p>${content}${subscriptionFooter(hexo, feedConfig.lang)}`;
 }
 
 function firstPostImage(post) {
@@ -180,17 +195,17 @@ function feedMeta(hexo, feed, posts) {
   };
 }
 
-function rssItem(hexo, post, feedConfig, meta) {
+function rssItem(hexo, post, feedConfig, meta, lang) {
   const link = encodeURL(full_url_for.call(hexo, post.path));
 
   return {
     title: post.title,
     link,
     guid: link,
-    description: itemDescription(post, feedConfig),
+    description: `${itemDescription(post, feedConfig)}${subscriptionFooter(hexo, lang)}`,
     pubDate: post.date.toDate(),
     authors: [meta.author],
-    content: { encoded: itemContent(hexo, post, feedConfig) },
+    content: { encoded: itemContent(hexo, post, { ...feedConfig, lang }) },
     enclosures: [{ url: itemImageUrl(hexo, post) }],
     categories: itemCategories(post)
   };
@@ -216,7 +231,7 @@ function renderFeed(hexo, feed, posts) {
     atom: {
       links: [{ href: encodeURL(meta.feedUrl), rel: 'self', type: 'application/rss+xml' }]
     },
-    items: posts.map(post => rssItem(hexo, post, feedConfig, meta))
+    items: posts.map(post => rssItem(hexo, post, feedConfig, meta, feed.lang))
   }, { lenient: true });
 }
 
