@@ -11,4 +11,8 @@ friends:
     avatar: https://jokerm.com/assets/webring-profile/
     url: https://jokerm.com
     note: Take your heart
+  - name: 鬼鬼Coen
+    avatar: https://guico-1.github.io/images/zoro-pfp2.jpg
+    url: https://guico-1.github.io/
+    note: 我最好的朋友 ;)
 ---
